@@ -11,7 +11,6 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import * as SplashScreen from 'expo-splash-screen';
 import { Stack } from 'expo-router';
 import React, { useEffect } from 'react';
-import { StyleSheet, View } from 'react-native';
 
 import { AuthProvider } from '@/hooks/use-auth';
 import { useHealthKitAuth } from '@/hooks/use-healthkit';

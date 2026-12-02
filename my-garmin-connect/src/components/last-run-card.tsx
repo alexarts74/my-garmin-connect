@@ -19,7 +19,7 @@ export function LastRunCard({ activity }: LastRunCardProps) {
   return (
     <View style={styles.wrapper}>
       <ThemedText type="smallBold" style={[styles.sectionTitle, { color: colors.accent }]}>
-        Derniere course
+        Dernière course
       </ThemedText>
       <Pressable
         onPress={() => router.push(`/(activities)/${activity.activityId}` as any)}
@@ -48,7 +48,7 @@ export function LastRunCard({ activity }: LastRunCardProps) {
                 {formatDuration(activity.duration)}
               </ThemedText>
               <ThemedText type="small" themeColor="textSecondary">
-                Duree
+                Durée
               </ThemedText>
             </View>
             <View style={styles.stat}>

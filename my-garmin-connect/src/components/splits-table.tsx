@@ -44,7 +44,7 @@ export function SplitsTable({ laps }: SplitsTableProps) {
           FC
         </ThemedText>
         <ThemedText type="small" themeColor="textSecondary" style={styles.colDuration}>
-          Duree
+          Durée
         </ThemedText>
       </View>
 

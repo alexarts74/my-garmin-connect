@@ -9,7 +9,7 @@ export default function DashboardLayout() {
     <Stack
       screenOptions={{
         headerShown: false,
-        headerBackTitle: '',
+        headerBackButtonDisplayMode: 'minimal',
         headerTintColor: colors.text,
         headerStyle: { backgroundColor: colors.background },
         headerShadowVisible: false,
@@ -20,7 +20,7 @@ export default function DashboardLayout() {
         name="training-load"
         options={{
           headerShown: true,
-          headerTitle: 'Training Load',
+          headerTitle: "Charge d'entraînement",
         }}
       />
       <Stack.Screen

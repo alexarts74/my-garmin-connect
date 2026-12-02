@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ActivityIndicator, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Platform, Pressable, ScrollView, StyleSheet } from 'react-native';
 import { useLocalSearchParams, Stack } from 'expo-router';
 import { SplitsTable } from '@/components/splits-table';
 import { ShoePicker } from '@/components/shoe-picker';
@@ -110,7 +110,7 @@ export default function ActivityDetailScreen() {
               Performance
             </ThemedText>
             <StatRow label="Distance" value={formatDistance(activity.distance)} accent />
-            <StatRow label="Duree" value={formatDuration(activity.duration)} />
+            <StatRow label="Durée" value={formatDuration(activity.duration)} />
             <StatRow label="Allure moy." value={formatPace(activity.averageSpeed)} accent />
             <StatRow label="Allure max." value={formatPace(activity.maxSpeed)} />
             {hasVO2Max && (
@@ -189,17 +189,18 @@ export default function ActivityDetailScreen() {
               Autres
             </ThemedText>
             <StatRow label="Calories" value={activity.calories ? `${activity.calories} kcal` : '--'} />
-            <StatRow label="Denivele +" value={activity.elevationGain ? `${Math.round(activity.elevationGain)} m` : '--'} />
-            <StatRow label="Denivele -" value={activity.elevationLoss ? `${Math.round(activity.elevationLoss)} m` : '--'} />
-            {'steps' in activity && (
-              <StatRow label="Pas" value={`${activity.steps}`} />
+            <StatRow label="Dénivelé +" value={activity.elevationGain ? `${Math.round(activity.elevationGain)} m` : '--'} />
+            <StatRow label="Dénivelé -" value={activity.elevationLoss ? `${Math.round(activity.elevationLoss)} m` : '--'} />
+            {'steps' in activity && activity.steps != null && (
+              <StatRow label="Pas" value={activity.steps.toLocaleString('fr-FR')} />
             )}
-            {'averageRunningCadenceInStepsPerMinute' in activity && (
-              <StatRow
-                label="Cadence moy."
-                value={`${activity.averageRunningCadenceInStepsPerMinute} spm`}
-              />
-            )}
+            {'averageRunningCadenceInStepsPerMinute' in activity &&
+              activity.averageRunningCadenceInStepsPerMinute != null && (
+                <StatRow
+                  label="Cadence moy."
+                  value={`${Math.round(activity.averageRunningCadenceInStepsPerMinute)} spm`}
+                />
+              )}
           </ThemedView>
         </ScrollView>
       </ThemedView>

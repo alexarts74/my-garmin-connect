@@ -6,12 +6,10 @@ import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { Fonts, Spacing } from '@/constants/theme';
 import { useHealthHistory, useHealthToday } from '@/hooks/use-health';
-import { useTheme } from '@/hooks/use-theme';
 
 export default function CaloriesScreen() {
   const { data: history, isLoading: historyLoading } = useHealthHistory(30);
   const { data: health } = useHealthToday();
-  const colors = useTheme();
 
   if (historyLoading && !history) {
     return (
@@ -39,7 +37,7 @@ export default function CaloriesScreen() {
               {todayCalories > 0 ? todayCalories.toLocaleString('fr-FR') : '--'}
             </ThemedText>
             <ThemedText type="small" themeColor="textSecondary">
-              kcal aujourd'hui
+              {"kcal aujourd'hui"}
             </ThemedText>
           </View>
 

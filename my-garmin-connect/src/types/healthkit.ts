@@ -1,4 +1,4 @@
-import type { GarminActivity, GarminActivityDetail } from './garmin';
+import type { GarminActivityDetail } from './garmin';
 
 export interface HealthKitRoute {
   latitude: number;

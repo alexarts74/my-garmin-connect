@@ -36,7 +36,7 @@ export default function StepsScreen() {
               {health ? health.steps.toLocaleString('fr-FR') : '--'}
             </ThemedText>
             <ThemedText type="small" themeColor="textSecondary">
-              pas aujourd'hui
+              {"pas aujourd'hui"}
             </ThemedText>
           </View>
 

@@ -66,15 +66,23 @@ export default function TrainingLoadScreen() {
     value: Math.max(loadMin, Math.min(loadMax, d.value)),
   }));
 
-  // Show labels every 7 days with readable date format
-  const labeledAtlData = clampedAtlData.map((d, i) => ({
-    ...d,
-    label: i % 7 === 0 ? formatChartDate(data.history[i].date) : '',
-  }));
-  const labeledTsbData = clampedTsbData.map((d, i) => ({
-    ...d,
-    label: i % 7 === 0 ? formatChartDate(data.history[i].date) : '',
-  }));
+  // Show a date every 7 days. The chart sizes each label to the point spacing (8px),
+  // which cut the dates down to "1..", so each label gets its own wider, centered text.
+  const withDateLabels = <T extends { value: number }>(points: T[]) =>
+    points.map((d, i) => {
+      if (i % 7 !== 0) return d;
+      const text = formatChartDate(data.history[i].date);
+      return {
+        ...d,
+        labelComponent: () => (
+          <Text style={[styles.xAxisLabel, { color: colors.textSecondary }]} numberOfLines={1}>
+            {text}
+          </Text>
+        ),
+      };
+    });
+  const labeledAtlData = withDateLabels(clampedAtlData);
+  const labeledTsbData = withDateLabels(clampedTsbData);
 
   return (
     <ThemedView style={styles.container}>
@@ -141,10 +149,10 @@ export default function TrainingLoadScreen() {
             {/* ATL / CTL chart */}
             <ThemedView type="backgroundElement" style={styles.chartCard}>
               <ThemedText type="smallBold" style={styles.chartTitle}>
-                Charge d'entraînement (42 jours)
+                {"Charge d'entraînement (42 jours)"}
               </ThemedText>
               <ThemedText style={styles.chartDescription} themeColor="textSecondary">
-                Rouge au-dessus de bleu = tu charges. L'inverse = récupération.
+                {"Rouge au-dessus de bleu = tu charges. L'inverse = récupération."}
               </ThemedText>
               <View style={styles.legend}>
                 <View style={styles.legendItem}>
@@ -173,7 +181,6 @@ export default function TrainingLoadScreen() {
                 hideDataPoints
                 xAxisLabelTextStyle={{ color: colors.textSecondary, fontSize: 9 }}
                 yAxisTextStyle={{ color: colors.textSecondary, fontSize: 9 }}
-                yAxisLabelSuffix=" TRIMP"
                 noOfSections={4}
                 isAnimated
                 animationDuration={300}
@@ -268,6 +275,13 @@ function MetricCard({
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+  },
+  // 44px wide, centered on the 8px label slot of the chart: (8 - 44) / 2 = -18
+  xAxisLabel: {
+    width: 44,
+    marginLeft: -18,
+    fontSize: 9,
+    textAlign: 'center',
   },
   centered: {
     flex: 1,

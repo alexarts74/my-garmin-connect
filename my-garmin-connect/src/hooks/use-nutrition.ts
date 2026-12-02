@@ -5,7 +5,7 @@ import {
   insertMeal,
   deleteMealById,
 } from '@/lib/nutrition-storage';
-import type { Meal, DailyNutrition, FoodItem } from '@/types/nutrition';
+import type { Meal, DailyNutrition } from '@/types/nutrition';
 
 function computeDailyTotals(date: string, meals: Meal[]): DailyNutrition {
   let totalCalories = 0;

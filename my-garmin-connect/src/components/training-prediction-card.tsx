@@ -37,7 +37,7 @@ export function TrainingPredictionCard({ prediction }: TrainingPredictionCardPro
         </ThemedText>
         {prediction.maxRecommendedDuration > 0 && (
           <ThemedText style={[styles.durationText, { color: intensityColor }]}>
-            jusqu'à {prediction.maxRecommendedDuration} min
+            {`jusqu'à ${prediction.maxRecommendedDuration} min`}
           </ThemedText>
         )}
       </View>

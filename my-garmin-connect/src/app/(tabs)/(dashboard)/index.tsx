@@ -43,6 +43,14 @@ export default function DashboardScreen() {
     setRefreshing(false);
   }, [refetchActivities, refetchHealth, refetchVitals, refetchWeekly, refetchSleep, refetchStress]);
 
+  // Hooks must run before the early returns below, in the same order on every render
+  const now = new Date();
+  const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  const todayActivities = React.useMemo(
+    () => activities?.filter(a => a.startTimeLocal?.slice(0, 10) === today) ?? [],
+    [activities, today]
+  );
+
   if (authLoading) {
     return (
       <ThemedView style={styles.centered}>
@@ -56,13 +64,6 @@ export default function DashboardScreen() {
   }
 
   const isLoading = activitiesLoading && healthLoading && vitalsLoading && weeklyLoading;
-
-  const now = new Date();
-  const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-  const todayActivities = React.useMemo(
-    () => activities?.filter(a => a.startTimeLocal?.slice(0, 10) === today) ?? [],
-    [activities, today]
-  );
   const lastRun = activities?.[0];
 
   if (isLoading) {
@@ -131,9 +132,9 @@ export default function DashboardScreen() {
                 <View style={styles.healthRow}>
                   <HealthCard
                     symbolName={{ ios: 'heart.fill', android: 'favorite', web: 'favorite' }}
-                    value={vitals?.latestHeartRate ? `${vitals.latestHeartRate}` : health.restingHeartRate > 0 ? `${health.restingHeartRate}` : '--'}
+                    value={vitals?.latestHeartRate ? `${vitals.latestHeartRate}` : '--'}
                     unit="bpm"
-                    label={vitals?.latestHeartRate ? 'Dernier BPM' : 'FC repos'}
+                    label="Dernier BPM"
                     onPress={() => router.push('/heart-rate')}
                   />
                   <HealthCard
@@ -152,7 +153,13 @@ export default function DashboardScreen() {
                 <View style={styles.healthRow}>
                   <HealthCard
                     symbolName={{ ios: 'heart.circle', android: 'monitor_heart', web: 'monitor_heart' }}
-                    value={vitals?.restingHeartRate ? `${vitals.restingHeartRate}` : '--'}
+                    value={
+                      vitals?.restingHeartRate
+                        ? `${vitals.restingHeartRate}`
+                        : health.restingHeartRate > 0
+                          ? `${health.restingHeartRate}`
+                          : '--'
+                    }
                     unit="bpm"
                     label="FC repos"
                     onPress={() => router.push('/heart-rate')}
@@ -184,7 +191,7 @@ export default function DashboardScreen() {
                       symbolName={{ ios: 'arrow.down.heart.fill', android: 'trending_down', web: 'trending_down' }}
                       value={hrRecovery.bpm != null ? `${hrRecovery.bpm}` : '--'}
                       unit="bpm"
-                      label="Recup. FC 1min"
+                      label="Récup. FC 1 min"
                     />
                     <View style={{ flex: 1 }} />
                   </View>

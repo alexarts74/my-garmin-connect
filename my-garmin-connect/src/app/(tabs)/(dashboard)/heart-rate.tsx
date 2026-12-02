@@ -6,12 +6,10 @@ import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { Fonts, Spacing } from '@/constants/theme';
 import { useHealthHistory, useVitals } from '@/hooks/use-health';
-import { useTheme } from '@/hooks/use-theme';
 
 export default function HeartRateScreen() {
   const { data: vitals, isLoading: vitalsLoading } = useVitals();
   const { data: history, isLoading: historyLoading } = useHealthHistory(30);
-  const colors = useTheme();
 
   if ((vitalsLoading || historyLoading) && !history) {
     return (
@@ -37,7 +35,7 @@ export default function HeartRateScreen() {
               {vitals?.restingHeartRate ? `${vitals.restingHeartRate}` : '--'}
             </ThemedText>
             <ThemedText type="small" themeColor="textSecondary">
-              bpm au repos aujourd'hui
+              {"bpm au repos aujourd'hui"}
             </ThemedText>
           </View>
 

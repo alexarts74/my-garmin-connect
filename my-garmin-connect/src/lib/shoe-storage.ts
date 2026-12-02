@@ -1,5 +1,5 @@
 import * as SQLite from 'expo-sqlite';
-import type { Shoe, SoleType, ActivityShoeLink } from '@/types/shoes';
+import type { Shoe, SoleType } from '@/types/shoes';
 
 let dbInstance: SQLite.SQLiteDatabase | null = null;
 

@@ -59,7 +59,7 @@ export function ActivityCard({ activity }: ActivityCardProps) {
               {formatDuration(activity.duration)}
             </ThemedText>
             <ThemedText type="small" themeColor="textSecondary">
-              Duree
+              Durée
             </ThemedText>
           </View>
           <View style={styles.stat}>

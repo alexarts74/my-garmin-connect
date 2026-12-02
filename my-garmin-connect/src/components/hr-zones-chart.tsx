@@ -2,7 +2,6 @@ import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { ThemedText } from '@/components/themed-text';
 import { Fonts, Spacing } from '@/constants/theme';
-import { useTheme } from '@/hooks/use-theme';
 import type { HRZone } from '@/types/healthkit';
 import { formatDuration } from '@/lib/format';
 
@@ -19,7 +18,6 @@ interface HRZonesChartProps {
 }
 
 export function HRZonesChart({ zones }: HRZonesChartProps) {
-  const colors = useTheme();
   const maxPercentage = Math.max(...zones.map((z) => z.percentage), 1);
 
   return (

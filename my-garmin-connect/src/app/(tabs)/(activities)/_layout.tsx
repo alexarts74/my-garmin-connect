@@ -9,7 +9,7 @@ export default function ActivitiesLayout() {
     <Stack
       screenOptions={{
         headerShown: false,
-        headerBackTitle: '',
+        headerBackButtonDisplayMode: 'minimal',
         headerTintColor: colors.text,
         headerStyle: { backgroundColor: colors.background },
         headerShadowVisible: false,
@@ -20,7 +20,7 @@ export default function ActivitiesLayout() {
         name="[id]"
         options={{
           headerShown: true,
-          headerTitle: 'Activity',
+          headerTitle: 'Activité',
         }}
       />
     </Stack>

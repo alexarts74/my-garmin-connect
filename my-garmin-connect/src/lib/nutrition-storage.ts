@@ -1,5 +1,5 @@
 import * as SQLite from 'expo-sqlite';
-import type { Meal, FoodItem, MealType } from '@/types/nutrition';
+import type { Meal, MealType } from '@/types/nutrition';
 
 let dbInstance: SQLite.SQLiteDatabase | null = null;
 

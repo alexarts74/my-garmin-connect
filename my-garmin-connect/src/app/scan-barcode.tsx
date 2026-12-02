@@ -43,7 +43,7 @@ export default function ScanBarcodeScreen() {
     return (
       <ThemedView style={styles.centered}>
         <ThemedText style={styles.permissionText}>
-          L'accès à la caméra est nécessaire pour scanner les codes-barres.
+          {"L'accès à la caméra est nécessaire pour scanner les codes-barres."}
         </ThemedText>
         <Pressable onPress={requestPermission} style={[styles.closeButton, { backgroundColor: colors.accent }]}>
           <ThemedText style={styles.closeText}>Autoriser la caméra</ThemedText>
