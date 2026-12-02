@@ -1,8 +1,7 @@
 import cors from 'cors';
 import express from 'express';
-import { GarminConnect } from 'garmin-connect';
 import activitiesRouter from './routes/activities';
-import authRouter, { setClient, tokenSyncMiddleware } from './routes/auth';
+import authRouter, { createClientFromTokens, setClient, tokenSyncMiddleware } from './routes/auth';
 import healthRouter from './routes/health';
 import profileRouter from './routes/profile';
 import statsRouter from './routes/stats';
@@ -32,8 +31,7 @@ async function restoreSession() {
   if (!tokens) return;
 
   try {
-    const client = new GarminConnect();
-    client.loadToken(tokens.oauth1, tokens.oauth2);
+    const client = createClientFromTokens(tokens.oauth1, tokens.oauth2);
     setClient(client);
     console.log('Session restored from persisted tokens');
   } catch (error) {

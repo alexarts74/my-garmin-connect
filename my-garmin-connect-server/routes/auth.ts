@@ -11,6 +11,20 @@ export function getClient() {
   return client;
 }
 
+/**
+ * Builds a client from saved OAuth tokens. The garmin-connect constructor throws
+ * "Missing credentials" when called without arguments, even if we only use tokens,
+ * so it gets empty credentials (they are only read by login()).
+ */
+export function createClientFromTokens(
+  oauth1: Parameters<GarminConnect['loadToken']>[0],
+  oauth2: Parameters<GarminConnect['loadToken']>[1],
+) {
+  const tokenClient = new GarminConnect({ username: '', password: '' });
+  tokenClient.loadToken(oauth1, oauth2);
+  return tokenClient;
+}
+
 export function setClient(c: GarminConnect) {
   client = c;
   lastAccessToken = c.exportToken().oauth2?.access_token ?? null;
@@ -70,8 +84,7 @@ router.post('/restore', async (req, res) => {
   }
 
   try {
-    const restored = new GarminConnect();
-    restored.loadToken(oauth1, oauth2);
+    const restored = createClientFromTokens(oauth1, oauth2);
     client = restored;
     const freshTokens = restored.exportToken();
     lastAccessToken = freshTokens.oauth2?.access_token ?? null;
